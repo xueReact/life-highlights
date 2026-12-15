@@ -3,13 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>人生爽点 · 连续动画版</title>
-  <meta http-equiv="refresh" content="0; url=./人生爽点.html">
-  <script>
-    window.location.replace('./人生爽点.html');
-  </script>
+  <title>人生爽点 · 收集人生中的高光时刻</title>
+  <meta name="description" content="人生爽点 —— 第一视角复古像素互动小游戏，收藏 10 个人生高光时刻。">
+  <style>
+    :root {
+      --bg: #130f26;
+      --surface: rgba(25, 20, 48, 0.72);
+      --gold: #ffda54;
+      --gold-deep: #f59e3d;
+      --cream: #fff6dc;
+      --muted: rgba(244, 236, 255, 0.76);
+      --border: rgba(255, 218, 84, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed Hero */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(32px, 6vw, 72px) clamp(20px, 7vw, 96px);
+      background:
+        linear-gradient(96deg, rgba(16, 12, 34, 0.88) 0%, rgba(19, 15, 38, 0.62) 44%, rgba(19, 15, 38, 0.12) 76%, rgba(19, 15, 38, 0.24) 100%),
+        linear-gradient(180deg, rgba(19, 15, 38, 0.22) 0%, rgba(19, 15, 38, 0) 65%, var(--bg) 100%),
+        url("./assets/hero-bg.jpg") center right / cover no-repeat;
+    }
+    .hero-inner {
+      max-width: 560px;
+      position: relative;
+      z-index: 2;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 218, 84, 0.14);
+      border: 1px solid rgba(255, 218, 84, 0.35);
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      font-size: clamp(46px, 7vw, 76px);
+      line-height: 1.06;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      text-shadow: 0 6px 28px rgba(245, 158, 61, 0.38), 0 3px 0 #2a1d48;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: rgba(20, 16, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffe26a 0%, #f7b73b 100%);
+      color: #261a42;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(247, 183, 59, 0.36), inset 0 -3px 0 rgba(168, 92, 16, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(247, 183, 59, 0.5), inset 0 -3px 0 rgba(168, 92, 16, 0.35);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--cream);
+      font-size: 15px;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold);
+    }
+
+    /* Visual Gallery */
+    .gallery-section {
+      max-width: 1220px;
+      margin: -42px auto 0;
+      padding: 0 clamp(20px, 5vw, 48px) 64px;
+      position: relative;
+      z-index: 3;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      position: relative;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      background: #1d1738;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 218, 84, 0.72);
+      box-shadow: 0 18px 42px rgba(255, 196, 84, 0.18);
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .card-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, rgba(24, 19, 46, 0.92), rgba(18, 14, 36, 0.98));
+      color: var(--cream);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card-label span {
+      color: var(--gold);
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 20px 36px;
+      font-size: 13px;
+      color: rgba(244, 236, 255, 0.45);
+    }
+    footer a {
+      color: rgba(255, 218, 84, 0.72);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: 70vh; }
+    }
+    @media (max-width: 520px) {
+      .gallery { grid-template-columns: 1fr; }
+      .gallery-section { margin-top: 12px; }
+    }
+  </style>
 </head>
-<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1b1b3a;color:#ffe680;font-family:sans-serif;">
-  <p>正在进入《人生爽点》… 如果未自动跳转，请点击 <a href="./人生爽点.html" style="color:#ffd056;">开始游戏</a>。</p>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="tag">第一视角复古互动小游戏</div>
+      <h1>人生爽点</h1>
+      <p class="subtitle">从雨夜赖床到万家灯火，收藏 10 个人生高光瞬间。</p>
+      <div class="pills">
+        <span class="pill">10 个高光篇章</span>
+        <span class="pill">像素 × 3D 沉浸互动</span>
+        <span class="pill">全程中文配音</span>
+        <span class="pill">浏览器即点即玩</span>
+      </div>
+      <div class="actions">
+        <a class="btn-play" href="./game.html">▶ 立即开始游玩</a>
+        <a class="btn-ghost" href="https://github.com/xueReact/life-highlights" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-section">
+    <div class="gallery">
+      <a class="card" href="./game.html">
+        <img src="./assets/shot-dorm.jpg" alt="雨夜赖床">
+        <div class="card-label">雨夜赖床<span>01</span></div>
+      </a>
+      <a class="card" href="./game.html">
+        <img src="./assets/shot-basket.jpg" alt="压哨绝杀">
+        <div class="card-label">压哨绝杀<span>04</span></div>
+      </a>
+      <a class="card" href="./game.html">
+        <img src="./assets/shot-love.jpg" alt="双向奔赴">
+        <div class="card-label">双向奔赴<span>09</span></div>
+      </a>
+      <a class="card" href="./game.html">
+        <img src="./assets/shot-party.jpg" alt="万家灯火">
+        <div class="card-label">万家灯火<span>10</span></div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    人生爽点 · <a href="./game.html">直接进入游戏</a> · <a href="https://github.com/xueReact/life-highlights/tree/main/licenses" target="_blank" rel="noopener">开源许可</a>
+  </footer>
 </body>
 </html>

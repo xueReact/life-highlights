@@ -1,8 +1,0 @@
-人生爽点 · 雨夜宿舍修订版
-
-Windows：右键此压缩包 → 全部解压缩 → 双击“人生爽点.html”用 Edge 或 Chrome 打开。无需联网。
-第 01 关「雨夜赖床」约 11 秒看左床、15 秒看对床。室友用侧卧与仰卧两套姿势，头靠枕头，脸部有闭合眼皮和鼻梁轮廓，被面随呼吸轻微起伏；旧的二维回退画面也调整了枕头和头部位置。
-基于左右手勘误版，保留后九关、离线配音和签名；没有部署或推送到线上。
-
-原版：https://github.com/xueReact/life-highlights
-Three.js（MIT）；骨骼手：Godot XR Tools / DigitalN8m4r3 aka Miodrag Sejic（CC0 1.0）；普通话配音：Kokoro-82M v1.1 zh（Apache-2.0），仅打包输出音频。

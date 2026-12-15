@@ -1,43 +1,59 @@
-# 人生爽点 
+<div align="center">
 
-> 收集人生中的高光时刻 —— 一款复古像素风中式怀旧互动网页游戏（单文件独立运行版）
+# 人生爽点
 
-![游戏首页](./游戏首页.png)
+**收集人生中的 10 个高光时刻 · 第一视角复古互动小游戏**
 
-## 在线体验
+<p>
+  <a href="https://xuereact.github.io/life-highlights/game.html">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20%E7%AB%8B%E5%8D%B3%E5%9C%A8%E7%BA%BF%E6%B8%B8%E7%8E%A9-ffda54?style=for-the-badge&labelColor=261a42" alt="立即在线游玩" />
+  </a>
+  <a href="https://xuereact.github.io/life-highlights/">
+    <img src="https://img.shields.io/badge/%E4%BA%A7%E5%93%81%E4%B8%BB%E9%A1%B5-5b4b8a?style=for-the-badge&labelColor=1b1534" alt="产品主页" />
+  </a>
+</p>
 
-- **在线游玩（GitHub Pages）**：https://xuereact.github.io/life-highlights/
-- **本地游玩**：直接下载并用 Edge / Chrome 浏览器打开 [`人生爽点.html`](./人生爽点.html)（所有像素场景、3D 骨骼手、字体、音效与普通话离线配音均已内嵌，无需联网或额外依赖）。
+<a href="https://xuereact.github.io/life-highlights/game.html">
+  <img src="./assets/cover.jpg" alt="人生爽点封面" width="100%" />
+</a>
 
-## 最新更新（雨夜宿舍修订版）
+</div>
 
-- 基于「左右手勘误版」，保留后九关、离线配音与签名互动。
-- 优化第 01 关「雨夜赖床」（约 11 秒看左床、15 秒看对床）：室友采用侧卧与仰卧两套睡姿，头靠枕头，脸部增加闭合眼皮与鼻梁轮廓，被面随呼吸轻微起伏；同步调整了二维回退画面的枕头与头部位置。
+---
 
-## 关卡一览
+### 高光画面
 
-本作共包含 10 个人生高光瞬间：
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/shot-dorm.jpg" alt="雨夜赖床" /><br />
+      <sub><b>01 · 雨夜赖床</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/shot-basket.jpg" alt="压哨绝杀" /><br />
+      <sub><b>04 · 压哨绝杀</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/shot-love.jpg" alt="双向奔赴" /><br />
+      <sub><b>09 · 双向奔赴</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/shot-party.jpg" alt="万家灯火" /><br />
+      <sub><b>10 · 万家灯火</b></sub>
+    </td>
+  </tr>
+</table>
 
-1. **雨夜赖床（雨夜宿舍）** — 周六雨夜，明天没有早课的安宁时刻
-2. **夕阳教室** — 金色余晖洒满书桌的青春放学后
-3. **满分回家** — 父母笑脸相迎与生日蛋糕的温暖记忆
-4. **压哨绝杀** — 夕阳球场，全场欢呼的最后一投
-5. **录取通知** — 盛夏清晨收到红金录取通知书的喜悦
-6. **升职加薪** — 落地窗夕阳下收获认可与好消息
-7. **全场起立** — 大礼堂灯光与掌声齐鸣的荣耀瞬间
-8. **台下签名** — 与热情粉丝面对面互动的高光时刻
-9. **河边告白** — 樱花与晚风相伴的浪漫黄昏
-10. **新家团聚** — 万家灯火与家人举杯共庆的团圆夜
+### 10 个高光瞬间
 
-## 项目文件
+`雨夜赖床` · `下课万岁` · `满分回家` · `压哨绝杀` · `金榜题名` · `升职加薪` · `全场起立` · `签名时刻` · `双向奔赴` · `万家灯火`
 
-| 文件 | 说明 |
-| --- | --- |
-| [`人生爽点.html`](./人生爽点.html) | 游戏完整单文件网页（雨夜宿舍修订版） |
-| [`index.html`](./index.html) | GitHub Pages 入口跳转页，自动跳转至 `人生爽点.html` |
-| [`打开方式.txt`](./打开方式.txt) | 版本修订说明、打开方式与开源致谢 |
-| [`场景绘图提示词.txt`](./场景绘图提示词.txt) | 封面、动画背景板与各场景像素美术绘图提示词 |
-| [`游戏首页.png`](./游戏首页.png) | 游戏标题页封面预览图 |
-| [`Three.js-MIT许可.txt`](./Three.js-MIT许可.txt) | Three.js 开源许可（MIT） |
-| [`手部模型-CC0许可.md`](./手部模型-CC0许可.md) | 骨骼手部模型许可（Godot XR Tools / DigitalN8m4r3 aka Miodrag Sejic，CC0 1.0） |
-| [`Kokoro-Apache2许可.txt`](./Kokoro-Apache2许可.txt) | 普通话配音模型许可（Kokoro-82M v1.1 zh，Apache-2.0，仅打包输出音频） |
+---
+
+<div align="center">
+
+<sub>浏览器打开即玩，或下载 <a href="./game.html"><code>game.html</code></a> 离线体验 · 全程中文配音 · <a href="./licenses">开源许可</a></sub>
+
+</div>
